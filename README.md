@@ -1,133 +1,26 @@
-# Andrey Melekhov Portfolio
+# Андрей Мелехов — портфолио
 
-A dark, responsive portfolio website for presenting selected web projects, development approach, and contact options for potential clients.
+Одностраничный сайт на Next.js и TypeScript. Кнопка «Видео» запускает и приостанавливает анимацию. Нажатие на обложку или название открывает разбор проекта и интерактивный пример. Данные примера хранятся только до закрытия окна.
 
-[View Live Website](https://melekhovv-my-portfolio.layero.app/)
+![Главная страница](public/portfolio-preview.png)
 
-![Portfolio homepage preview](public/portfolio-preview.png)
+## Запуск
 
-## Overview
-
-This portfolio is designed to make the first screen useful within a few seconds: visitors can see the developer name, key positioning, project previews, and direct contact actions without digging through the page.
-
-The site focuses on:
-
-- a strong first-screen portfolio presentation;
-- clean dark visual language with luminous frosted glass accents;
-- responsive layouts for desktop and mobile;
-- animated interactions powered by Framer Motion;
-- case preview cards and detailed project modal sections;
-- a clear contact call to action.
-
-## Featured Projects
-
-| Project | Live Demo | Stack |
-| --- | --- | --- |
-| **Хочу Пиццы!**<br>Artisanal Neapolitan & Roman pizza delivery website | [Live Demo](https://simple-spruce-st7nd1qq.preview.layero.app/) | React, TypeScript, Tailwind CSS, Motion |
-| **Medora Medical Platform**<br>Preventive healthcare clinic website | [Live Demo](https://melekhovv-medora-medicine-website.layero.app/) | Next.js, TypeScript, Tailwind CSS, Framer Motion |
-| **Aurora Fjord Lodge**<br>Nordic boutique hospitality & retreat booking | [Live Demo](https://melekhovv-aurora-fjord-lodge.layero.app/) | Next.js, TypeScript, Tailwind CSS, Framer Motion |
-| **Civora Labs**<br>Climate tech platform for urban simulation | [Live Demo](https://melekhovv-civora-labs-site.layero.app/) | Next.js, TypeScript, Tailwind CSS, Data UI |
-
-<p align="center">
-  <img src="public/projects/hochu-pizza-desktop.png" width="49%" alt="Хочу Пиццы! preview" />
-  <img src="public/projects/medora-desktop.png" width="49%" alt="Medora Medical preview" />
-</p>
-<p align="center">
-  <img src="public/projects/aurora-fjord-lodge-desktop.png" width="49%" alt="Aurora Fjord Lodge preview" />
-  <img src="public/projects/civora-labs-desktop.png" width="49%" alt="Civora Labs preview" />
-</p>
-
-## Tech Stack
-
-| Area | Technology |
-| --- | --- |
-| Framework | Next.js 14 |
-| UI | React 18 |
-| Language | TypeScript |
-| Styling | Tailwind CSS |
-| Animation | Framer Motion |
-| Icons | Lucide React |
-| Package Manager | npm |
-
-## Features
-
-- Responsive hero section with featured project cards.
-- White cursor glow and hover spotlight effects on interactive elements.
-- Hero-only particle background.
-- Project grid with modal-style case details.
-- About, approach, CTA, and footer sections.
-- Mobile-friendly navigation and layouts.
-- Production-ready Next.js build.
-
-## Live Demo
-
-The published website is available here:
-
-**https://melekhovv-my-portfolio.layero.app/**
-
-## Getting Started
-
-Clone the repository:
-
-```bash
-git clone https://github.com/melekhovv/my-portfolio.git
-cd my-portfolio
-```
-
-Install dependencies:
-
-```bash
-npm install
-```
-
-Run the development server:
-
-```bash
+```sh
+npm ci
 npm run dev
 ```
 
-Open the local site:
+Сайт откроется по адресу http://localhost:3000. Для проверки рабочей сборки выполните `npm run build`, затем `npm start`.
 
-```text
-http://localhost:3000
-```
+## Проекты
 
-## Available Scripts
+Добавьте запись в массив `projects` в [src/data/projects.ts](src/data/projects.ts). Укажите уникальный `id`, адрес `url`, название `title`, тип `type` («Сайты» или «Игры»), подпись `category` и описание `description`. Для подробного разбора заполните поля `challenge`, `solution` и массив `stack`.
 
-```bash
-npm run dev
-npm run build
-npm run start
-npm run lint
-```
+Обложку 16∶9, необязательный ролик MP4 (H.264, 16∶9) и снимок 16∶10 положите в `public/projects`. В полях `cover`, `video` и `screenshot` используйте пути от корня сайта, например `/projects/slotti-ui.mp4`. Счётчик и список в каждой категории обновляются автоматически.
 
-## Project Structure
+## Исходники анимаций
 
-```text
-public/
-  portfolio-preview.png
-  projects/
-    hochu-pizza-desktop.png
-    hochu-pizza-mobile.png
-    medora-desktop.png
-    medora-mobile.png
-    aurora-fjord-lodge-desktop.png
-    aurora-fjord-lodge-mobile.png
-    civora-labs-desktop.png
-    civora-labs-mobile.png
-src/
-  app/
-  components/ui/
-  data/
-  lib/
-```
+Готовые ролики входят в сайт. Для редактирования выполните `npm install --prefix motion` из корня проекта. Скрипт подготовки скопирует шрифт, изображения и GSAP в каталоги композиций. Откройте `motion/slotti` или `motion/rivals` в HyperFrames. Обе композиции рассчитаны на 8 секунд при 30 кадрах в секунду. Для карточек использованы файлы 960 × 540.
 
-## Contact
-
-- GitHub: [melekhovv](https://github.com/melekhovv)
-- Telegram: [@melekhovv](https://t.me/melekhovv)
-- Email: anrewje@gmail.com
-
-## License
-
-This project is licensed under the MIT License.
+Локальный шрифт Inter распространяется по [лицензии OFL](public/Inter-OFL.txt).

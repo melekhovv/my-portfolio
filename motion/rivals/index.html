@@ -1,0 +1,43 @@
+<!doctype html><html lang="ru"><meta charset="UTF-8"><style>
+@font-face{font-family:Inter;src:url(assets/InterVariable.woff2)}
+*{box-sizing:border-box}body{margin:0;font:500 44px Inter;letter-spacing:-.04em}
+main{width:1920px;height:1080px;position:relative;overflow:hidden;background:radial-gradient(ellipse at 50% 70%,#73103e,#20071b 60%,#0b070f)}
+.scene{display:grid;place-items:center;position:absolute;inset:0}
+.brand{position:absolute;top:64px;display:flex;align-items:center;font-size:60px;font-weight:720;gap:20px}
+.ticket{position:absolute;top:0;background:#fffc;border:3px solid white;padding:50px 60px;border-radius:44px;width:1260px;box-shadow:0 40px 90px #6b18301f}
+.chat{font-size:49px;line-height:1.28;margin-top:8px;align-self:start;margin-top:190px}
+small{display:block;color:#a01440;font-size:36px;margin-bottom:12px}
+.draft{align-self:start;margin-top:506px}
+.row{display:flex;justify-content:space-between;align-items:center}
+h2{font-size:58px;letter-spacing:-.055em;margin:0}p{margin:24px 0 42px;color:#62545d}
+.confirm{background:#a3133c;color:white;text-align:center;padding:26px;border-radius:24px}
+.saved{position:absolute;top:749px;width:1134px;text-align:center;background:#dcf6e8;color:#116546;padding:26px;border-radius:24px}
+.cal{background:white;border-radius:46px;padding:60px;width:1350px;box-shadow:0 55px 110px #77132d22}
+.line{padding:30px;border-top:2px solid #eee;color:#918992;margin-top:18px}
+.slot{display:flex;gap:56px;background:#ffe4eb;color:#9e123d;padding:43px 30px;border-radius:22px;border-left:10px solid #a41946}
+.logo{position:absolute;width:890px}.trophy{height:680px;position:absolute;top:200px}
+.word{font-weight:770;font-size:78px;color:#fff;position:absolute;bottom:80px;text-shadow:0 4px 38px #eb287c}
+.group{position:absolute;display:flex;gap:36px;margin-top:116px;perspective:1600px}
+.nom{width:490px;padding:52px 25px 32px;text-align:center;color:#fff;box-shadow:inset 0 2px 3px #fff5,0 30px 60px #08020955;border:2px solid #ffbbdfaa;border-radius:32px;background:linear-gradient(150deg,#41203b,#150915 72%);font-weight:800;text-transform:uppercase}
+.nom img{width:330px;height:330px;object-fit:contain;display:block;margin:auto auto 38px}
+.nom div{font-weight:580;font-size:34px;text-transform:none;margin-top:60px;background:linear-gradient(#821447,#320b26);border:2px solid #ff80bd;border-radius:16px;padding:18px}
+.winner{position:absolute;bottom:45px;color:#fff;font-size:43px}
+</style><main data-composition-id="tour" data-width="1920" data-height="1080" data-start="0" data-duration="8" data-layout-allow-overlap>
+<div id="interface" class="clip scene" data-start="0" data-duration="8" data-track-index="0">
+<img class="logo" src="assets/logo-medium.webp"><div class="scene award"><img class="trophy" src="assets/trophy-540.webp"><div class="word">КУБОК RIVALS</div></div><div class="group"><div class="nom"><img src="assets/meme.webp">Мем года<div>Номинанты</div></div><div class="nom"><img src="assets/fail.webp">Фейл года<div>Номинанты</div></div><div class="nom"><img src="assets/meeting.webp">Встреча года<div>Номинанты</div></div></div>
+</div></main><script src="assets/gsap.min.js"></script><script>
+const tl=gsap.timeline({paused:true,defaults:{ease:'power3.inOut'}})
+tl.fromTo('.logo',{scale:.92},{scale:1.15,duration:1.2,ease:'sine.out'},0)
+.to('.logo',{scale:.51,y:-375,duration:.85},1)
+.from('.award',{y:780,opacity:0,duration:.92},1.06)
+.fromTo('.trophy',{rotation:-9},{rotation:5,duration:2.55,ease:'sine.inOut'},1.22)
+.to('.award',{opacity:0,y:-250,scale:.65,duration:.72},3.05)
+.from('.nom',{y:780,rotationY:40,opacity:0,stagger:.13,duration:.94},3.22)
+.from('.nom img',{scale:.55,rotation:-16,stagger:.12,duration:.85},3.52)
+.to('.nom:nth-child(2)',{scale:1.12,y:-26,duration:.65},4.85)
+.to('.nom:nth-child(2) div',{background:'#e42079',duration:.52},5.05)
+.to('.nom:nth-child(2) img',{scale:1.12,rotation:6,duration:.91},5.1)
+.to('.nom',{opacity:0,y:500,stagger:.07,duration:.72},6.53)
+.to('.logo',{scale:.92,y:0,duration:1},7)
+window.__timelines={tour:tl};
+</script></html>

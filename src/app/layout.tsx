@@ -1,38 +1,25 @@
 import type { Metadata } from "next";
+import { BlurryBlob } from "@/components/animata/blurry-blob";
+import { MotionProvider } from "@/components/ui/motion";
 import "./globals.css";
-import Cursor from "@/components/ui/cursor";  
+
+const title = "Андрей Мелехов — Fullstack-разработчик";
+const description =
+  "Портфолио Андрея Мелехова. Сайты, веб-сервисы и игры. Проекты Слотти и RIVALS 2026, обо мне и контакты.";
 
 export const metadata: Metadata = {
-  title: "Андрей Мелехов — Разработчик сайтов для бизнеса",
-  description:
-    "Создаю сайты, которые помогают бизнесу расти. Современный дизайн, высокая конверсия, продуманный UX.",
-  keywords: [
-    "разработка сайтов",
-    "веб-разработка",
-    "создание сайтов для бизнеса",
-    "фронтенд-разработчик",
-    "портфолио",
-  ],
+  title,
+  description,
   authors: [{ name: "Андрей Мелехов" }],
-  openGraph: {
-    title: "Андрей Мелехов — Разработчик сайтов для бизнеса",
-    description:
-      "Создаю сайты, которые помогают бизнесу расти. Современный дизайн, высокая конверсия, продуманный UX.",
-    type: "website",
-    locale: "ru_RU",
-  },
+  openGraph: { title, description, type: "website", locale: "ru_RU" },
 };
 
-export default function RootLayout({
-  children,
-}: {
-  children: React.ReactNode;
-}) {
+export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="ru" className="scroll-smooth">
-      <body className="bg-background text-text-primary antialiased">
-        <Cursor />
-        {children}
+    <html lang="ru">
+      <body>
+        <BlurryBlob />
+        <MotionProvider>{children}</MotionProvider>
       </body>
     </html>
   );

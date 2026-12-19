@@ -1,0 +1,9 @@
+{
+  "private": true,
+  "scripts": {
+    "prepare": "node prepare.mjs"
+  },
+  "dependencies": {
+    "gsap": "3.15.1"
+  }
+}

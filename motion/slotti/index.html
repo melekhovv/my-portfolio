@@ -1,0 +1,50 @@
+<!doctype html><html lang="ru"><meta charset="UTF-8"><style>
+@font-face{font-family:Inter;src:url(assets/InterVariable.woff2)}
+*{box-sizing:border-box}body{margin:0;font:500 44px Inter;letter-spacing:-.04em}
+main{width:1920px;height:1080px;position:relative;overflow:hidden;background:radial-gradient(circle at 30% 20%,#fff5f5,#ffd4dd 60%,#f098b3)}
+.scene{display:grid;place-items:center;position:absolute;inset:0}
+.brand{position:absolute;top:64px;display:flex;align-items:center;font-size:60px;font-weight:720;gap:20px}
+.ticket{position:absolute;top:0;background:#fffc;border:3px solid white;padding:50px 60px;border-radius:44px;width:1260px;box-shadow:0 40px 90px #6b18301f}
+.chat{font-size:49px;line-height:1.28;margin-top:8px;align-self:start;margin-top:190px}
+small{display:block;color:#a01440;font-size:36px;margin-bottom:12px}
+.draft{align-self:start;margin-top:506px}
+.row{display:flex;justify-content:space-between;align-items:center}
+h2{font-size:58px;letter-spacing:-.055em;margin:0}p{margin:24px 0 42px;color:#62545d}
+.confirm{background:#a3133c;color:white;text-align:center;padding:26px;border-radius:24px}
+.saved{position:absolute;top:749px;width:1134px;text-align:center;background:#dcf6e8;color:#116546;padding:26px;border-radius:24px}
+.cal{background:white;border-radius:46px;padding:60px;width:1350px;box-shadow:0 55px 110px #77132d22}
+.line{padding:30px;border-top:2px solid #eee;color:#918992;margin-top:18px}
+.slot{display:flex;gap:56px;background:#ffe4eb;color:#9e123d;padding:43px 30px;border-radius:22px;border-left:10px solid #a41946}
+.logo{position:absolute;width:890px}.trophy{height:680px;position:absolute;top:200px}
+.word{font-weight:770;font-size:78px;color:#fff;position:absolute;bottom:80px;text-shadow:0 4px 38px #eb287c}
+.group{position:absolute;display:flex;gap:36px;margin-top:116px;perspective:1600px}
+.nom{width:490px;padding:52px 25px 32px;text-align:center;color:#fff;box-shadow:inset 0 2px 3px #fff5,0 30px 60px #08020955;border:2px solid #ffbbdfaa;border-radius:32px;background:linear-gradient(150deg,#41203b,#150915 72%);font-weight:800;text-transform:uppercase}
+.nom img{width:330px;height:330px;object-fit:contain;display:block;margin:auto auto 38px}
+.nom div{font-weight:580;font-size:34px;text-transform:none;margin-top:60px;background:linear-gradient(#821447,#320b26);border:2px solid #ff80bd;border-radius:16px;padding:18px}
+.winner{position:absolute;bottom:45px;color:#fff;font-size:43px}
+</style><main data-composition-id="tour" data-width="1920" data-height="1080" data-start="0" data-duration="8" data-layout-allow-overlap>
+<div id="interface" class="clip scene" data-start="0" data-duration="8" data-track-index="0">
+<div class="brand"><img width="66" src="assets/slotti-mark.svg">Слотти</div>
+<div class="scene booking"><div class="ticket chat"><small>Анна · Telegram</small>Можно в пятницу в 15:30 на маникюр с покрытием?</div>
+<div class="ticket draft"><div class="row"><h2>Маникюр с покрытием</h2>2 600 ₽</div><p>Пятница, 20 ноября · 15:30 – 17:00</p><div class="confirm">Подтвердить запись</div></div>
+<div class="saved">✓ &nbsp; Запись в расписании</div></div>
+<div class="scene schedule"><div class="cal"><div class="row"><h2>Расписание</h2>Пт, 20 ноября</div><div class="line">14:00</div><div class="slot"><b>15:30</b>Анна · Маникюр с покрытием</div><div class="line">17:00</div></div></div>
+</div></main><script src="assets/gsap.min.js"></script><script>
+const tl=gsap.timeline({paused:true,defaults:{ease:'power3.inOut'}})
+tl.from('.chat',{y:48,scale:.91,duration:.86,ease:'power3.out'},0)
+.from('.draft',{y:280,opacity:0,duration:.86},.93)
+.from('.confirm',{opacity:0,y:36,duration:.56},1.49)
+.to('.confirm',{scale:.94,duration:.22},2.76)
+.to('.confirm',{opacity:0,duration:.18},2.96)
+.from('.saved',{scale:.92,opacity:0,duration:.41},2.96)
+.to('.booking',{x:-1600,opacity:0,duration:.92},4)
+.from('.schedule',{x:1600,opacity:0,duration:.92},4)
+.from('.slot',{scale:.92,opacity:0,y:34,duration:.64},4.83)
+.to('.cal',{scale:1.055,duration:1.7},5.25)
+.to('.schedule',{y:790,opacity:0,duration:.8},6.82)
+.to('.booking',{x:0,duration:.01},5)
+.to('.draft,.saved',{opacity:0,duration:.01},5)
+.to('.chat',{scale:.91,y:48,duration:.01},5)
+.to('.booking',{opacity:1,duration:.82},7.18)
+window.__timelines={tour:tl};
+</script></html>

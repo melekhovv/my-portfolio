@@ -6,3 +6,6 @@ out/
 
 # Local agent configurations (do not push to git)
 .agents/
+
+# TypeScript incremental build cache
+*.tsbuildinfo
